@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive foldable piano demo from DuoPiano. Open the score and play the keys.">
+  <title>DuoPiano · Foldable Piano Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="piano.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        DuoPiano
+      </a>
+      <a class="store-link" href="https://apps.apple.com/us/app/duopiano-foldable-piano/id6818706020">App Store <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="section-label">Foldable piano demo</p>
+      <h1 id="hero-title">Open the score.<br><em>Play the keys.</em></h1>
+      <p class="intro">Try the two-screen layout with a short melody. Fold the demo to keep just the keyboard in view.</p>
+    </section>
+
+    <div class="demo-grid">
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-header">
+          <h2 id="workspace-title">Try the piano</h2>
+          <div class="layout-control" role="group" aria-label="Screen layout">
+            <button type="button" data-layout="folded" aria-pressed="false">Folded</button>
+            <button type="button" data-layout="unfolded" aria-pressed="true">Unfolded</button>
+          </div>
+        </div>
+
+        <div class="device">
+          <section id="score-panel" class="score-panel" aria-labelledby="melody-title">
+            <div class="score-header">
+              <div>
+                <h3 id="melody-title">First Light</h3>
+                <p>Eight notes to try</p>
+              </div>
+              <button type="button" id="play-melody" class="play-button">Play melody</button>
+            </div>
+            <canvas id="score" width="560" height="118" role="img" aria-label="Treble staff. Play C4, D4, E4, G4, E4, D4, C4, C4."></canvas>
+          </section>
+          <div class="hinge" aria-hidden="true"></div>
+          <section class="keyboard-panel" aria-label="Piano keyboard">
+            <div id="keyboard" class="keyboard"></div>
+            <div class="keyboard-footer">
+              <span>Tap a key or press <kbd>A</kbd> through <kbd>K</kbd>.</span>
+              <output id="active-note" aria-live="off" aria-label="Played note">—</output>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="video-card" aria-labelledby="video-title">
+        <h2 id="video-title">See DuoPiano unfold</h2>
+        <video controls playsinline preload="metadata" poster="duopiano-poster.jpg" aria-label="DuoPiano product demo">
+          <source src="duopiano-unfold.mp4" type="video/mp4">
+          <a href="duopiano-unfold.mp4">Download the DuoPiano demo video</a>
+        </video>
+        <p>See sheet music, falling notes, and the piano keyboard in DuoPiano.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
